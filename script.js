@@ -1,136 +1,43 @@
-const currentDisplay = document.querySelector("#current");
-const historyDisplay = document.querySelector("#history");
-const keys = document.querySelectorAll(".key");
+const menuToggle = document.querySelector(".menu-toggle");
+const siteNav = document.querySelector("#site-nav");
+const navLinks = document.querySelectorAll(".site-nav a");
+const cookieBanner = document.querySelector("[data-cookie-banner]");
+const cookieAccept = document.querySelector("[data-cookie-accept]");
+const forms = document.querySelectorAll("form[data-form-message]");
 
-let expression = "";
-let justCalculated = false;
-
-const operators = ["+", "-", "*", "/", "%"];
-
-function formatExpression(value) {
-  return value
-    .replaceAll("*", "×")
-    .replaceAll("/", "÷")
-    .replaceAll("-", "−");
+function closeMenu() {
+  document.body.classList.remove("nav-open");
+  siteNav.classList.remove("is-open");
+  menuToggle.setAttribute("aria-expanded", "false");
 }
 
-function updateDisplay() {
-  currentDisplay.textContent = expression ? formatExpression(expression) : "0";
+menuToggle.addEventListener("click", () => {
+  const isOpen = siteNav.classList.toggle("is-open");
+  document.body.classList.toggle("nav-open", isOpen);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", closeMenu);
+});
+
+cookieAccept.addEventListener("click", () => {
+  cookieBanner.classList.add("is-hidden");
+  window.localStorage.setItem("qls-cookie-ok", "true");
+});
+
+if (window.localStorage.getItem("qls-cookie-ok") === "true") {
+  cookieBanner.classList.add("is-hidden");
 }
 
-function clearCalculator() {
-  expression = "";
-  historyDisplay.innerHTML = "&nbsp;";
-  justCalculated = false;
-  updateDisplay();
-}
+forms.forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const label = form.querySelector("label");
+    form.reset();
 
-function deleteLast() {
-  expression = expression.slice(0, -1);
-  justCalculated = false;
-  updateDisplay();
-}
-
-function appendValue(value) {
-  const lastChar = expression.slice(-1);
-
-  if (justCalculated && !operators.includes(value)) {
-    expression = "";
-  }
-
-  if (value === "." && getCurrentNumber().includes(".")) {
-    return;
-  }
-
-  if (operators.includes(value)) {
-    if (!expression && value !== "-") {
-      return;
+    if (label) {
+      label.textContent = form.dataset.formMessage;
     }
-
-    if (operators.includes(lastChar)) {
-      expression = expression.slice(0, -1);
-    }
-  }
-
-  expression += value;
-  justCalculated = false;
-  updateDisplay();
-}
-
-function getCurrentNumber() {
-  return expression.split(/[+\-*/%]/).pop();
-}
-
-function calculate() {
-  if (!expression || operators.includes(expression.slice(-1))) {
-    return;
-  }
-
-  try {
-    const result = Function(`"use strict"; return (${expression})`)();
-
-    if (!Number.isFinite(result)) {
-      throw new Error("Invalid calculation");
-    }
-
-    historyDisplay.textContent = formatExpression(expression);
-    expression = Number.isInteger(result) ? String(result) : String(Number(result.toFixed(8)));
-    justCalculated = true;
-    updateDisplay();
-  } catch {
-    historyDisplay.textContent = "Check expression";
-    expression = "";
-    currentDisplay.textContent = "Error";
-  }
-}
-
-function pulseKey(value) {
-  const key = [...keys].find((button) => button.dataset.value === value || button.dataset.action === value);
-
-  if (!key) {
-    return;
-  }
-
-  key.classList.add("is-pressed");
-  window.setTimeout(() => key.classList.remove("is-pressed"), 130);
-}
-
-keys.forEach((key) => {
-  key.addEventListener("click", () => {
-    const { value, action } = key.dataset;
-
-    if (action === "clear") clearCalculator();
-    if (action === "delete") deleteLast();
-    if (action === "calculate") calculate();
-    if (value) appendValue(value);
   });
 });
-
-window.addEventListener("keydown", (event) => {
-  const { key } = event;
-
-  if (/^[0-9.]$/.test(key) || operators.includes(key)) {
-    event.preventDefault();
-    appendValue(key);
-    pulseKey(key);
-  }
-
-  if (key === "Enter" || key === "=") {
-    event.preventDefault();
-    calculate();
-    pulseKey("calculate");
-  }
-
-  if (key === "Backspace") {
-    event.preventDefault();
-    deleteLast();
-    pulseKey("delete");
-  }
-
-  if (key === "Escape") {
-    clearCalculator();
-    pulseKey("clear");
-  }
-});
-
-updateDisplay();

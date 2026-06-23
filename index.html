@@ -3,55 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trend Calculator</title>
+  <title>Home Automation Services | Quantum Living Solutions</title>
+  <link rel="icon" href="assets/qls-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app-shell" aria-label="Calculator application">
-    <section class="calculator" aria-label="Calculator">
-      <div class="brand-row">
-        <div>
-          <p class="eyebrow">Smart Calc</p>
-          <h1>Calculator</h1>
+  <aside class="promo">
+    This month, enjoy 20% off when you explore our smart home solutions.
+    <a href="#contact">Reach out to learn more</a>
+  </aside>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Quantum Living Solutions home">
+      <img class="brand-logo" src="assets/qls-logo.jpg" alt="Quantum Living Solutions logo">
+      <span>Quantum Living Solutions</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#services">Our Services</a>
+      <a href="#demo">Book Demo</a>
+      <a href="#team">Our Team</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#hiring">We're Hiring!</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-label="Quantum Living Solutions">
+      <div class="hero-content">
+        <p class="eyebrow">Smart living, expertly connected</p>
+        <h1>Quantum Living Solutions</h1>
+        <p>
+          Transform your space and enhance your lifestyle with expert automation
+          services for homes, businesses, and creative environments.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#services">Discover More</a>
+          <a class="button ghost" href="tel:+918130856575">+91 8130856575</a>
         </div>
-        <div class="status-dot" aria-label="Ready"></div>
-      </div>
-
-      <div class="display" aria-live="polite">
-        <div class="history" id="history">&nbsp;</div>
-        <output class="current" id="current">0</output>
-      </div>
-
-      <div class="keypad">
-        <button class="key utility" type="button" data-action="clear">AC</button>
-        <button class="key utility" type="button" data-action="delete">DEL</button>
-        <button class="key utility" type="button" data-value="%">%</button>
-        <button class="key operator" type="button" data-value="/">÷</button>
-
-        <button class="key" type="button" data-value="7">7</button>
-        <button class="key" type="button" data-value="8">8</button>
-        <button class="key" type="button" data-value="9">9</button>
-        <button class="key operator" type="button" data-value="*">×</button>
-
-        <button class="key" type="button" data-value="4">4</button>
-        <button class="key" type="button" data-value="5">5</button>
-        <button class="key" type="button" data-value="6">6</button>
-        <button class="key operator" type="button" data-value="-">−</button>
-
-        <button class="key" type="button" data-value="1">1</button>
-        <button class="key" type="button" data-value="2">2</button>
-        <button class="key" type="button" data-value="3">3</button>
-        <button class="key operator" type="button" data-value="+">+</button>
-
-        <button class="key zero" type="button" data-value="0">0</button>
-        <button class="key" type="button" data-value=".">.</button>
-        <button class="key equals" type="button" data-action="calculate">=</button>
       </div>
     </section>
+
+    <section class="intro section-grid" id="services">
+      <div>
+        <p class="eyebrow">Our Vision</p>
+        <h2>Stay ahead with automation built around real life.</h2>
+      </div>
+      <p>
+        Quantum Living Solutions designs practical, reliable automation for
+        residences, workplaces, and industrial spaces. From lighting and climate
+        control to integrated security and AV, every system is planned around
+        comfort, efficiency, and everyday ease.
+      </p>
+    </section>
+
+    <section class="feature-band">
+      <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85" alt="Modern kitchen with integrated lighting and clean cabinetry">
+      <div class="feature-copy">
+        <p class="eyebrow">Home Automation</p>
+        <h2>Elegant control for every room.</h2>
+        <p>
+          Create scenes for mornings, evenings, entertaining, and security with
+          connected lighting, curtains, audio, video, sensors, and climate control.
+        </p>
+      </div>
+    </section>
+
+    <section class="team-profile" id="team">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=85" alt="Automation expert portrait in a professional workspace">
+      <div>
+        <p class="eyebrow">A technical expert with decades of experience in automation.</p>
+        <h2>Raj Kumar Sharma</h2>
+        <p>
+          Raj Kumar Sharma, the Founder of Quantum Living Solutions, is renowned
+          for delivering expert automation services and innovative smart home
+          solutions.
+        </p>
+        <a class="button primary" href="#contact">Connect</a>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="section-heading">
+        <p class="eyebrow">About Quantum Living Solutions</p>
+        <h2>Technology, service, and installation under one roof.</h2>
+      </div>
+      <div class="about-grid">
+        <article>
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Contemporary living space with warm lights and smart home styling">
+          <h3>Our Values</h3>
+          <p>
+            We focus on dependable products, clear consultation, and smooth
+            handover so each installation feels intuitive from day one.
+          </p>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Modern workspace with glass partitions and digital infrastructure">
+          <h3>Our Experience</h3>
+          <p>
+            Our team works across residential and commercial needs, coordinating
+            design, wiring, programming, and support for scalable automation.
+          </p>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85" alt="Modern home exterior with large windows and evening lighting">
+          <h3>Our Mission</h3>
+          <p>
+            We help customers adopt modern automation without making spaces feel
+            complicated, overbuilt, or difficult to maintain.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="demo-band" id="demo">
+      <div>
+        <p class="eyebrow">Book Demo</p>
+        <h2>See your space respond before you commit.</h2>
+      </div>
+      <a class="button primary" href="tel:+918130856575">Schedule a free demo</a>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-form">
+        <p class="eyebrow">Contact Us</p>
+        <h2>Get in Touch</h2>
+        <p>Quantum living solutions</p>
+        <form data-form-message="Thanks. Your message has been noted.">
+          <label for="contact-email">Email*</label>
+          <input id="contact-email" name="email" type="email" required>
+          <label for="contact-file">Attach Files</label>
+          <input id="contact-file" name="attachments" type="file" multiple>
+          <label class="checkbox-line">
+            <input name="updates" type="checkbox">
+            <span>Sign up for our email list for updates, promotions, and more.</span>
+          </label>
+          <button class="button primary" type="submit">Send</button>
+          <p class="form-note">
+            This site is protected by reCAPTCHA and the Google Privacy Policy and
+            Terms of Service apply.
+          </p>
+        </form>
+      </div>
+      <div class="contact-details">
+        <p class="eyebrow">Communication is the Key</p>
+        <p>
+          At Quantum Living Solutions, we strive to stay in communication with our
+          clients. If you have a question about our automation solutions or want
+          to see if we offer the smart living solutions that match your specific
+          needs, feel free to contact Quantum Living Solutions. Send us a message
+          or give us a call; we're always happy to meet new customers!
+        </p>
+        <a class="whatsapp-link" href="https://wa.me/918130856575">Quantum Living Solutions</a>
+        <h3>Quantum Living Solutions</h3>
+        <p>
+          Shravan Nagar, Swarn City Road, Singhariya, Kunraghat, Gorakhpur,
+          Uttar Pradesh 273008, India
+        </p>
+        <p>
+          <a href="tel:+918130856575">+91 8130856575</a><br>
+          <a href="mailto:rajkumarsharma@quantumlivingsolutions.com">rajkumarsharma@quantumlivingsolutions.com</a>
+        </p>
+        <h3>Hours</h3>
+        <dl class="hours-list">
+          <dt>Mon</dt><dd>09:00 am - 05:00 pm</dd>
+          <dt>Tue</dt><dd>09:00 am - 05:00 pm</dd>
+          <dt>Wed</dt><dd>09:00 am - 05:00 pm</dd>
+          <dt>Thu</dt><dd>09:00 am - 05:00 pm</dd>
+          <dt>Fri</dt><dd>09:00 am - 05:00 pm</dd>
+          <dt>Sat</dt><dd>Closed</dd>
+          <dt>Sun</dt><dd>Closed</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="hiring-section" id="hiring">
+      <div>
+        <p class="eyebrow">Join Our Team</p>
+        <h2>We're Hiring! - Join Our Team at Quantum Living Solutions</h2>
+        <p>
+          If you're interested in one of our open positions, start by applying
+          here and attaching your resume.
+        </p>
+      </div>
+      <form class="application-form" data-form-message="Thanks. Your application has been received.">
+        <h3>Apply Now</h3>
+        <label for="applicant-name">Name</label>
+        <input id="applicant-name" name="name" type="text">
+        <label for="applicant-phone">Phone</label>
+        <input id="applicant-phone" name="phone" type="tel">
+        <label for="applicant-email">Email*</label>
+        <input id="applicant-email" name="email" type="email" required>
+        <label for="resume">Attach Resume</label>
+        <input id="resume" name="resume" type="file">
+        <p class="form-note">
+          This site is protected by reCAPTCHA and the Google Privacy Policy and
+          Terms of Service apply.
+        </p>
+        <button class="button primary" type="submit">Submit Application</button>
+      </form>
+    </section>
+
+    <section class="newsletter" id="subscribe">
+      <div>
+        <p class="eyebrow">Subscribe</p>
+        <h2>Get 10% off your first purchase.</h2>
+      </div>
+      <form data-form-message="Thanks for signing up.">
+        <label for="email">Email Address</label>
+        <div class="input-row">
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          <button class="button primary" type="submit">Sign up</button>
+        </div>
+      </form>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p>Copyright © 2026 Quantum Living Solutions - All Rights Reserved.</p>
+    <div>
+      <a href="#demo">Book Demo</a>
+      <a href="#team">Our Team</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+  </footer>
+
+  <aside class="cookie-banner" data-cookie-banner>
+    <div>
+      <h2>This website uses cookies.</h2>
+      <p>
+        We use cookies to analyze website traffic and optimize your website
+        experience. By accepting, your data will be aggregated with other user data.
+      </p>
+    </div>
+    <button class="button primary" type="button" data-cookie-accept>Accept</button>
+  </aside>
 
   <script src="script.js"></script>
 </body>
