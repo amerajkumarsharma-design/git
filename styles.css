@@ -408,6 +408,32 @@ p {
   margin-top: 6px;
 }
 
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.map-link svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.embedded-map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 260px;
+  margin: 18px 0 22px;
+  border: 0;
+  background: var(--soft);
+}
+
 .checkbox-line {
   display: flex;
   gap: 10px;
